@@ -1,0 +1,22 @@
+name: Build
+
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the mod
+        uses: geode-sdk/build-geode-mod@main
+        id: build
+        with:
+          sdk: v6.1.0
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PredictiveInput
+          path: ${{ steps.build.outputs.build-output }}
